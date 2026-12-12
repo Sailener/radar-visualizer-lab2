@@ -1,0 +1,12 @@
+{
+  "name": "radar-visualizer-lab2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Візуалізація вимірювань радара через WebSocket",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

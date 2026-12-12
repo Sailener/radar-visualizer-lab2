@@ -1,0 +1,25 @@
+✔ Echo time 0.0005 s corresponds to 75 km (1.3155ms)
+✔ Echo time 0.0008 s corresponds to 120 km (0.1539ms)
+✔ Zero echo time is accepted (0.1128ms)
+✔ Invalid echo times are rejected (0.4158ms)
+✔ A scan preserves both echoes and their shared azimuth (0.8433ms)
+✔ An empty scan remains a valid measurement (0.12ms)
+✔ Invalid scan structures are rejected (0.2151ms)
+✔ North is at the top of the canvas (0.1629ms)
+✔ East is at the right of the canvas (0.219ms)
+✔ South and west follow clockwise azimuths (0.2346ms)
+✔ Half the range occupies half the radius (0.1319ms)
+✔ Trail brightness decreases monotonically and reaches zero (0.166ms)
+✔ A new echo remains visible and invalid history is safe (0.0782ms)
+✔ Signal strength uses a bounded monotonic logarithmic scale (0.1208ms)
+✔ Default settings match the emulator specification (0.2471ms)
+✔ Numeric form strings and valid boundary values are accepted (0.1121ms)
+✔ Out of range, fractional counts and missing settings are rejected (0.3829ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.0776

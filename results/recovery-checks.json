@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "Docker stop is detected; API returns 502; old echoes fade to zero without new frames",
+    "Restarting Docker restores the live stream automatically without page reload",
+    "Clear trail immediately removes existing echoes",
+    "Maximum configuration: 360 measurements, 60 RPM, 50 targets and 20000 km/h remains responsive",
+    "Hovering a measured target opens the distance, azimuth and power tooltip"
+  ],
+  "browserErrors": [],
+  "ownedContainerId": "9f8545ce8c2cc7ab749b3151a5ed4407213ea2e2077077c3d2502990399f0c45",
+  "maximumRateObserved": 360.3269761350164,
+  "maximumConfiguration": {
+    "measurementsPerRotation": 360,
+    "rotationSpeed": 60,
+    "numberOfTargets": 50,
+    "targetSpeed": 20000
+  }
+}

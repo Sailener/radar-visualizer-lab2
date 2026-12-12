@@ -1,0 +1,38 @@
+{
+  "checks": [
+    "Real emulator WebSocket frames, empty scans and detected targets received",
+    "All four settings applied through the interface and confirmed with GET /config",
+    "Invalid API parameter rejected with 400; configuration preserved",
+    "Power display and history duration controls work",
+    "Manual reconnect succeeds",
+    "390 px mobile layout has no horizontal overflow"
+  ],
+  "defaultConfig": {
+    "measurementsPerRotation": 180,
+    "rotationSpeed": 10,
+    "numberOfTargets": 5,
+    "targetSpeed": 3000
+  },
+  "defaultPointCount": 10,
+  "changedConfig": {
+    "measurementsPerRotation": 360,
+    "rotationSpeed": 20,
+    "numberOfTargets": 12,
+    "targetSpeed": 6000
+  },
+  "changedPointCount": 36,
+  "browserErrors": [],
+  "receivedFrames": 1589,
+  "sampleMeasurement": {
+    "pulseDuration": 1,
+    "scanAngle": 90,
+    "echoResponses": [
+      {
+        "time": 0.0006543946974429512,
+        "power": 1.07714923516847
+      }
+    ]
+  },
+  "browser": "158.0.8127.108",
+  "testedAt": "2026-12-12T01:35:26.919Z"
+}

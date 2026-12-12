@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Радар — лабораторна робота №2</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="9"/><path d="M20 20V4M20 20l11-11"/><circle cx="26" cy="25" r="2" class="brand-dot"/></svg>
+        <div><p class="eyebrow">Лабораторна робота №2</p><h1>Вимірювання радара</h1></div>
+      </div>
+      <div class="connection"><span id="status" class="status" data-state="connecting">Підключення…</span><button id="reconnect" class="button secondary" type="button">Перепідключити</button></div>
+    </header>
+
+    <section class="metrics" aria-label="Поточні показники">
+      <div class="metric"><span>Азимут антени</span><strong id="angle">—<small>°</small></strong></div>
+      <div class="metric"><span>Відміток у сліді</span><strong id="point-count">0</strong></div>
+      <div class="metric"><span>Повідомлень / с</span><strong id="message-rate">0</strong></div>
+      <div class="metric"><span>Період обертання</span><strong id="rotation-period">6.0 <small>с</small></strong></div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel radar-panel" aria-labelledby="radar-title">
+        <div class="panel-heading"><div><h2 id="radar-title">Огляд простору</h2><p>Полярні координати · дальність до 150 км</p></div><button id="clear" class="button secondary" type="button">Очистити слід</button></div>
+        <div class="canvas-wrap"><canvas id="radar" role="img" aria-label="Полярний графік цілей радара: північ угорі, азимут за годинниковою стрілкою"></canvas><div id="empty-state" class="empty-state">Очікуємо відбиті сигнали</div><div id="tooltip" class="tooltip" hidden></div></div>
+        <div class="plot-footer"><span id="last-detection">Відбитих сигналів ще немає</span><span class="power-legend"><i></i>Слабший сигнал<span class="legend-line"></span>Сильніший</span></div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel settings-panel" aria-labelledby="settings-title">
+          <div class="panel-heading"><div><h2 id="settings-title">Параметри емулятора</h2><p>Зміни застосовуються до живого потоку</p></div></div>
+          <form id="settings-form">
+            <label for="measurementsPerRotation">Вимірювань за оберт<span class="input-wrap"><input id="measurementsPerRotation" name="measurementsPerRotation" type="number" min="1" max="360" step="1" value="180" required><span>1–360</span></span></label>
+            <label for="rotationSpeed">Швидкість обертання<span class="input-wrap"><input id="rotationSpeed" name="rotationSpeed" type="number" min="0.1" max="60" step="any" value="10" required><span>об/хв</span></span></label>
+            <label for="numberOfTargets">Кількість цілей<span class="input-wrap"><input id="numberOfTargets" name="numberOfTargets" type="number" min="1" max="50" step="1" value="5" required><span>1–50</span></span></label>
+            <label for="targetSpeed">Швидкість цілей<span class="input-wrap"><input id="targetSpeed" name="targetSpeed" type="number" min="0" max="20000" step="any" value="3000" required><span>км/год</span></span></label>
+            <div class="form-actions"><button id="apply" class="button primary" type="submit">Застосувати</button><button id="refresh" class="button secondary" type="button">Оновити</button></div>
+            <p id="settings-message" class="form-message" role="status" aria-live="polite">Зчитуємо поточні параметри…</p>
+          </form>
+        </section>
+
+        <section class="panel display-panel" aria-labelledby="display-title">
+          <h2 id="display-title">Відображення</h2>
+          <label for="trail-turns" class="range-label">Тривалість сліду <output id="trail-value" for="trail-turns">3 оберти</output></label>
+          <input id="trail-turns" type="range" min="1" max="6" step="1" value="3">
+          <label class="check-label"><input id="power-toggle" type="checkbox" checked> Колір за потужністю сигналу</label>
+          <p>Яскрава точка — свіже вимірювання. Старі відмітки поступово згасають і показують напрямок руху.</p>
+        </section>
+
+        <section class="panel detections-panel" aria-labelledby="detections-title">
+          <h2 id="detections-title">Останні відмітки</h2>
+          <table><thead><tr><th>Азимут</th><th>Дальність</th><th>Потужність</th></tr></thead><tbody id="detections"><tr><td colspan="3" class="muted">Очікуємо дані</td></tr></tbody></table>
+        </section>
+      </aside>
+    </div>
+    <footer class="page-footer"><span>Емулятор радара · порт 21700</span><span>R = 300 000 × t / 2 · відстань у кілометрах</span></footer>
+  </main>
+</body>
+</html>
